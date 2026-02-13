@@ -1,0 +1,5 @@
+﻿Rebuild started...
+1>------ Rebuild All started: Project: ImageProcessingSystem, Configuration: Debug Win32 ------
+1>client.cpp
+1>ImageProcessingSystem.vcxproj -> E:\Master of Science in Games Development and Design\Advanced Programming CMP9133\Assessment\ImageProcessingSystem\Debug\ImageProcessingSystem.exe
+========== Rebuild All: 1 succeeded, 0 failed, 0 skipped ==========

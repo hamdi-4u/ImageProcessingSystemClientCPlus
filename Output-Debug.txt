@@ -1,0 +1,19 @@
+﻿'ImageProcessingSystem.exe' (Win32): Loaded 'E:\Master of Science in Games Development and Design\Advanced Programming CMP9133\Assessment\ImageProcessingSystem\Debug\ImageProcessingSystem.exe'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\ntdll.dll'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\kernel32.dll'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\KernelBase.dll'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\sysfer.dll'. 
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\ProgramData\Symantec\Symantec Endpoint Protection\14.3.558.0000.105\Data\Definitions\BASHDefs\20231213.001\UMEngx86.dll'. 
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\ws2_32.dll'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\rpcrt4.dll'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\msvcp140d.dll'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\vcruntime140d.dll'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\ucrtbased.dll'. Symbols loaded.
+The thread 0x1410 has exited with code 0 (0x0).
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\mswsock.dll'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\kernel.appcore.dll'. Symbols loaded.
+'ImageProcessingSystem.exe' (Win32): Loaded 'C:\Windows\SysWOW64\msvcrt.dll'. Symbols loaded.
+The thread 0x2c88 has exited with code 0 (0x0).
+The thread 0x149c has exited with code 0 (0x0).
+The thread 0xcac has exited with code 0 (0x0).
+The program '[1280] ImageProcessingSystem.exe' has exited with code 0 (0x0).

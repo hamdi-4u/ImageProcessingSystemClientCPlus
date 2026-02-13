@@ -1,0 +1,212 @@
+
+#pragma warning(disable : 4996)
+#include <iostream>
+#include <string>
+#include <cstring>
+
+#ifdef _WIN32
+#include <winsock2.h>
+#include <ws2tcpip.h>
+#pragma comment(lib, "ws2_32.lib") // Link the Winsock library
+#else
+#include <sys/socket.h>
+#include <netinet/in.h>
+#include <unistd.h>
+#include <arpa/inet.h>
+#define SOCKET int
+#define INVALID_SOCKET -1
+#define closesocket close
+#endif
+
+
+using namespace std;
+
+
+
+
+class TCPClient {
+public:
+   
+    virtual int Connect(const sockaddr_in addr) const = 0;
+
+   
+    virtual int Send(char* buf, int len,int flags) const = 0;
+
+  
+    virtual int SendServerImage(char * path) const  = 0;
+
+
+};
+
+
+class Client : public TCPClient {
+private: 
+    SOCKET clientSocket;
+    int _af;
+    int _type;
+    int _protocol;
+      
+public:
+    // Constructor
+    Client(int af, int type, int protocol) : _af(af),_type(type), _protocol(protocol) {
+    
+        clientSocket = socket(af, type, protocol);
+        if (clientSocket == -1)
+        {
+            std::cerr << "Error in socket creation" << std::endl;
+#ifdef _WIN32
+            WSACleanup();
+#endif
+            ;
+        }
+    }
+   
+      // Connect to the server
+    int Connect(const sockaddr_in addr)  const override {
+
+        if (connect(clientSocket, (struct sockaddr*)&addr, sizeof(addr)) == -1)
+        {
+            std::cerr << "Error in connection" << std::endl;
+            closesocket(clientSocket);
+         #ifdef _WIN32
+            WSACleanup();
+      #endif
+            return 1;
+        }
+    }
+
+    // Send a message to the server
+    int Send(char* buf, int len, int flags) const override {
+
+        while (true) {
+            buf[len];
+            std::cout << "Enter Message: ";
+            std::cin.getline(buf, sizeof(buf));
+            send(clientSocket, buf, strlen(buf), flags);
+         
+        }
+
+        closesocket(clientSocket);
+
+#ifdef _WIN32
+        WSACleanup();
+#endif
+
+        return 0;
+
+    }
+
+
+  int SendServerImage(char * path) const override
+    {
+
+
+      int size = 0;
+
+
+      int n = 0;
+
+      FILE* picture;
+      char buf[1024];
+      const char* s = "";
+
+      cout << "Getting image size" << endl;
+      picture = fopen(path, "r");
+      fseek(picture, 0, SEEK_END);
+      size = ftell(picture);
+      cout << size << endl; // Output 880
+
+      cout << "Sending picture size to the server" << endl;
+      sprintf(buf, "%d", size);
+      if ((n = send(clientSocket, buf, sizeof(buf), 0)) < 0)
+      {
+          perror("send_size()");
+          exit(errno);
+      }
+
+
+      char* Sbuf = new char[size];
+      cout << "Sending the picture as byte array" << endl;
+      fseek(picture, 0, SEEK_END);
+      size = ftell(picture);
+      fseek(picture, 0, SEEK_SET); //Going to the beginning of the file
+
+
+      while (!feof(picture)) {
+          n = fread(Sbuf, sizeof(char), size, picture);
+          if (n > 0) { /* only send what has been read */
+              if ((n = send(clientSocket, Sbuf, size, 0)) < 0) /* or (better?) send(sock, Sbuf, n, 0) */
+              {
+                  perror("send_data()");
+                  exit(errno);
+              }
+          }
+          /* memset(Sbuf, 0, sizeof(Sbuf)); useless for binary data */
+      }
+
+
+
+    }
+    
+};
+
+
+
+int main() {
+
+#ifdef _WIN32
+    WSADATA wsaData;
+    if (WSAStartup(MAKEWORD(2, 2), &wsaData) != 0)
+    {
+        std::cerr << "Failed to initialize Winsock" << std::endl;
+        return 1;
+    }
+#endif
+
+  SOCKET clientSocket;
+   sockaddr_in serverAddr;
+    char path[20] = "C:\\wooden.jpg";
+    char buffer[1024];
+    Client client(AF_INET, SOCK_STREAM, 0);
+    serverAddr.sin_family = AF_INET;
+    serverAddr.sin_port = htons(12345);
+    serverAddr.sin_addr.s_addr = inet_addr("127.0.1.1");
+    client.Connect(serverAddr);
+   // client.Send(buffer, 1024,0);
+    client.SendServerImage(path);
+
+    
+
+//
+// 
+ 
+ /*
+
+    if (connect(clientSocket, (struct sockaddr*)&serverAddr, sizeof(serverAddr)) == -1)
+    {
+        std::cerr << "Error in connection" << std::endl;
+        closesocket(clientSocket);
+#ifdef _WIN32
+        WSACleanup();
+#endif
+        return 1;
+    }*/
+//
+    /*while (true) {
+        char buffer[1024];
+        std::cout << "Enter a message: ";
+        std::cin.getline(buffer, sizeof(buffer));
+        send(clientSocket, buffer, strlen(buffer), 0);
+    }*/
+//
+//    closesocket(clientSocket);
+//
+//#ifdef _WIN32
+//    WSACleanup();
+//#endif
+//
+//    return 0;
+
+   
+}
+
